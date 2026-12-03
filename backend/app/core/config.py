@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import List
 
@@ -40,6 +41,10 @@ class Settings(BaseSettings):
 
     @property
     def upload_path(self) -> Path:
+        if os.getenv("VERCEL"):
+            p = Path("/tmp/uploads")
+            p.mkdir(parents=True, exist_ok=True)
+            return p
         p = Path(self.UPLOAD_DIR)
         if not p.is_absolute():
             p = BASE_DIR / p
