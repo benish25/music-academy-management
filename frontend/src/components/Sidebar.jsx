@@ -57,7 +57,7 @@ export default function Sidebar({ open, onClose }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-68 bg-navy-900 text-slate-100 flex flex-col border-r border-navy-700/70 transition-transform duration-200 lg:translate-x-0 lg:static ${
+        className={`fixed inset-y-0 left-0 z-50 w-68 bg-navy-900 text-slate-100 flex flex-col border-r border-navy-700/70 transition-transform duration-200 lg:translate-x-0 lg:static pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
