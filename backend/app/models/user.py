@@ -31,7 +31,7 @@ class User(Base):
     )
 
     staff_profile = relationship("StaffProfile", back_populates="user", uselist=False)
-    notifications = relationship("Notification", back_populates="recipient")
+    notifications = relationship("Notification", back_populates="recipient", passive_deletes=True)
 
     __table_args__ = (
         CheckConstraint("role IN ('MAIN_ADMIN', 'MANAGER', 'STAFF')", name="ck_users_role"),

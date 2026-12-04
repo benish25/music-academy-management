@@ -9,7 +9,6 @@ import {
   GraduationCap,
   LayoutDashboard,
   LogOut,
-  Music,
   Users,
   X,
 } from "lucide-react";
@@ -62,17 +61,21 @@ export default function Sidebar({ open, onClose }) {
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between px-5 py-5 border-b border-navy-800">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center shadow-lg shadow-accent-600/30">
-              <Music className="w-5 h-5 text-white" />
+        <div className="flex items-center justify-between gap-2 px-4 py-4 border-b border-navy-800">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="bg-white rounded-xl px-2 py-1.5 shadow-sm shrink-0">
+              <img
+                src="/clam-logo.jpg"
+                alt="CLAM Logo"
+                className="h-9 w-auto object-contain"
+              />
             </div>
-            <div>
-              <span className="font-display font-bold text-base tracking-tight text-white block leading-none">
-                Maestro
+            <div className="min-w-0">
+              <span className="font-display font-bold text-base tracking-tight text-white block leading-none truncate">
+                CLAM
               </span>
-              <span className="text-[11px] text-accent-200/80 font-medium">
-                Music Academy Suite
+              <span className="text-[11px] text-accent-200/80 font-medium block truncate mt-0.5">
+                Academy of Music
               </span>
             </div>
           </div>

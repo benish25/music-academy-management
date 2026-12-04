@@ -364,3 +364,49 @@ def test_full_academy_workflows(client):
         ).status_code
         == 201
     )
+
+    # 16. Delete student only after inactivating (Admin, Manager, and Staff)
+    assert client.delete(f"/api/v1/students/{student2['id']}", headers=staff1_hdrs).status_code == 400
+    assert (
+        client.patch(
+            f"/api/v1/students/{student2['id']}/status",
+            headers=staff1_hdrs,
+            json={"status": "INACTIVE"},
+        ).status_code
+        == 200
+    )
+    assert client.delete(f"/api/v1/students/{student2['id']}", headers=staff1_hdrs).status_code == 200
+
+    # Manager can also inactivate and delete an assigned student
+    assert (
+        client.patch(
+            f"/api/v1/students/{student1['id']}/status",
+            headers=mgr_hdrs,
+            json={"status": "INACTIVE"},
+        ).status_code
+        == 200
+    )
+    assert client.delete(f"/api/v1/students/{student1['id']}", headers=mgr_hdrs).status_code == 200
+
+    # 17. Delete staff only after inactivating (Admin and Manager)
+    assert client.delete(f"/api/v1/staff/{staff1_id}", headers=mgr_hdrs).status_code == 400
+    assert (
+        client.patch(
+            f"/api/v1/staff/{staff1_id}/status",
+            headers=mgr_hdrs,
+            json={"status": "INACTIVE"},
+        ).status_code
+        == 200
+    )
+    assert client.delete(f"/api/v1/staff/{staff1_id}", headers=mgr_hdrs).status_code == 200
+
+    # Admin can inactivate and delete Manager too
+    assert (
+        client.patch(
+            f"/api/v1/staff/{mgr_profile_id}/status",
+            headers=admin_hdrs,
+            json={"status": "INACTIVE"},
+        ).status_code
+        == 200
+    )
+    assert client.delete(f"/api/v1/staff/{mgr_profile_id}", headers=admin_hdrs).status_code == 200

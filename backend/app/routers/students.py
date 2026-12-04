@@ -13,7 +13,7 @@ from app.core.timezone import today_ist
 from app.models.instrument import Instrument
 from app.models.schedule import ClassSchedule, ScheduleStatus
 from app.models.staff import StaffProfile, StaffStatus
-from app.models.student import Student, StudentStaffAssignment
+from app.models.student import Student, StudentStaffAssignment, StudentStatus
 from app.models.user import User, UserRole
 from app.schemas.student import (
     ScheduleBrief,
@@ -498,3 +498,83 @@ def assign_student_to_staff(
     db.commit()
     db.refresh(student)
     return _student_to_response(db, student)
+
+
+@router.patch("/{student_id}/status", response_model=StudentResponse)
+def update_student_status(
+    student_id: int,
+    payload: dict,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_staff_or_admin),
+):
+    new_status = str(payload.get("status", "")).upper()
+    if new_status not in (StudentStatus.ACTIVE.value, StudentStatus.INACTIVE.value):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Status must be ACTIVE or INACTIVE",
+        )
+    student = (
+        db.query(Student)
+        .options(
+            joinedload(Student.instrument),
+            joinedload(Student.registered_by).joinedload(User.staff_profile),
+            joinedload(Student.staff_assignments).joinedload(StudentStaffAssignment.staff),
+        )
+        .filter(Student.id == student_id)
+        .first()
+    )
+    if not student:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Student not found")
+
+    verify_staff_access_to_student(db, user=current_user, student=student)
+    old_status = student.status
+    student.status = new_status
+    log_audit(
+        db,
+        actor_user_id=current_user.id,
+        action="STUDENT_STATUS_CHANGED",
+        entity_type="student",
+        entity_id=student.id,
+        old_values={"status": old_status},
+        new_values={"status": new_status},
+        ip_address=get_client_ip(request),
+    )
+    db.commit()
+    db.refresh(student)
+    return _student_to_response(db, student)
+
+
+@router.delete("/{student_id}", status_code=status.HTTP_200_OK)
+def delete_student(
+    student_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_staff_or_admin),
+):
+    student = db.query(Student).filter(Student.id == student_id).first()
+    if not student:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Student not found")
+
+    verify_staff_access_to_student(db, user=current_user, student=student)
+
+    if student.status != StudentStatus.INACTIVE.value:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Student must be set to INACTIVE before deleting.",
+        )
+
+    student_code = student.student_code
+    student_name = student.full_name
+    db.delete(student)
+    log_audit(
+        db,
+        actor_user_id=current_user.id,
+        action="STUDENT_DELETED",
+        entity_type="student",
+        entity_id=student_id,
+        old_values={"student_code": student_code, "full_name": student_name},
+        ip_address=get_client_ip(request),
+    )
+    db.commit()
+    return {"message": f"Student {student_code} deleted successfully"}

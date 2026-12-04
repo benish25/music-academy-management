@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Lock, Music2, ShieldCheck, User } from "lucide-react";
+import { Eye, EyeOff, Lock, ShieldCheck, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { getErrorMessage } from "../api/client";
 
@@ -55,13 +55,17 @@ export default function LoginPage() {
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-accent-600/20 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-accent-500/15 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center shadow-lg shadow-accent-600/30">
-            <Music2 className="w-6 h-6 text-white" />
+        <div className="relative z-10 flex items-center gap-3.5">
+          <div className="bg-white rounded-2xl px-3.5 py-2 shadow-lg shrink-0">
+            <img
+              src="/clam-logo.jpg"
+              alt="CLAM — Crescendo Louange Academy of Music"
+              className="h-11 w-auto object-contain"
+            />
           </div>
           <div>
-            <span className="font-display font-bold text-xl tracking-tight">Maestro</span>
-            <p className="text-xs text-accent-200">Music Academy Management System</p>
+            <span className="font-display font-bold text-xl tracking-tight">CLAM</span>
+            <p className="text-xs text-accent-200">Crescendo Louange Academy of Music</p>
           </div>
         </div>
 
@@ -104,7 +108,12 @@ export default function LoginPage() {
       <div className="lg:w-1/2 flex items-center justify-center p-6 sm:p-10 bg-[#eceef1]">
         <div className="w-full max-w-md bg-white rounded-3xl shadow-elevated border border-slate-200/80 p-8 sm:p-10">
           <div className="mb-7">
-            <h2 className="text-2xl font-bold text-navy-900">Sign in to Maestro</h2>
+            <img
+              src="/clam-logo.jpg"
+              alt="CLAM — Crescendo Louange Academy of Music"
+              className="h-14 w-auto object-contain mb-4"
+            />
+            <h2 className="text-2xl font-bold text-navy-900">Sign in to CLAM</h2>
             <p className="text-sm text-slate-500 mt-1">
               Enter your Main Admin, Manager, or Staff credentials to continue.
             </p>

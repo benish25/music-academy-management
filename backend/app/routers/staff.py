@@ -8,6 +8,7 @@ from app.core.database import get_db
 from app.core.deps import get_client_ip, require_main_admin, require_staff_or_admin
 from app.core.security import hash_password
 from app.models.attendance import Attendance, AttendanceStatus
+from app.models.entry_exit import StudentEntryExit
 from app.models.schedule import ClassSchedule
 from app.models.staff import StaffProfile, StaffStatus
 from app.models.student import Student, StudentStaffAssignment
@@ -376,31 +377,40 @@ def delete_staff(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Staff member not found")
     _ensure_can_manage_target(admin_user, sp)
 
-    active_students = (
-        db.query(func.count(StudentStaffAssignment.id))
-        .filter(
-            StudentStaffAssignment.staff_id == sp.id,
-            StudentStaffAssignment.is_active.is_(True),
-        )
-        .scalar()
-        or 0
-    )
-    if active_students > 0:
+    if sp.status != StaffStatus.INACTIVE.value:
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail=f"Cannot delete staff: {active_students} active student(s) are currently assigned. Reassign students or deactivate staff instead.",
-        )
-
-    has_schedules = db.query(ClassSchedule.id).filter(ClassSchedule.staff_id == sp.id).first()
-    has_attendance = db.query(Attendance.id).filter(Attendance.staff_id == sp.id).first()
-    if has_schedules or has_attendance:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Cannot permanently delete staff with historical class schedules or attendance records. Deactivate the account instead.",
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Staff member must be deactivated (INACTIVE) before deleting.",
         )
 
     user = sp.user
     staff_code = sp.staff_code
+
+    # Reassign user creator/recorder references so User deletion respects RESTRICT FKs
+    db.query(Student).filter(Student.registered_by_user_id == user.id).update(
+        {Student.registered_by_user_id: admin_user.id}, synchronize_session=False
+    )
+    db.query(StudentStaffAssignment).filter(StudentStaffAssignment.assigned_by_user_id == user.id).update(
+        {StudentStaffAssignment.assigned_by_user_id: admin_user.id}, synchronize_session=False
+    )
+    db.query(ClassSchedule).filter(ClassSchedule.created_by_user_id == user.id).update(
+        {ClassSchedule.created_by_user_id: admin_user.id}, synchronize_session=False
+    )
+    db.query(Attendance).filter(Attendance.marked_by_user_id == user.id).update(
+        {Attendance.marked_by_user_id: admin_user.id}, synchronize_session=False
+    )
+    db.query(StudentEntryExit).filter(StudentEntryExit.recorded_in_by_user_id == user.id).update(
+        {StudentEntryExit.recorded_in_by_user_id: admin_user.id}, synchronize_session=False
+    )
+
+    # Remove staff profile dependent assignments, attendance, and schedules before deleting profile
+    db.query(StudentStaffAssignment).filter(StudentStaffAssignment.staff_id == sp.id).delete(
+        synchronize_session=False
+    )
+    db.query(Attendance).filter(Attendance.staff_id == sp.id).delete(synchronize_session=False)
+    db.query(ClassSchedule).filter(ClassSchedule.staff_id == sp.id).delete(synchronize_session=False)
+    db.flush()
+
     db.delete(sp)
     db.flush()
     db.delete(user)

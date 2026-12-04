@@ -29,6 +29,9 @@ export default function Topbar({ title, subtitle, onMenuClick }) {
         >
           <Menu className="w-5 h-5" />
         </button>
+        <div className="lg:hidden bg-white rounded-lg border border-slate-200 px-1.5 py-1 shrink-0">
+          <img src="/clam-logo.jpg" alt="CLAM Logo" className="h-7 w-auto object-contain" />
+        </div>
         <div className="min-w-0">
           <h1 className="text-lg sm:text-xl font-bold text-navy-900 truncate">{title}</h1>
           {subtitle && <p className="text-xs text-slate-500 truncate">{subtitle}</p>}

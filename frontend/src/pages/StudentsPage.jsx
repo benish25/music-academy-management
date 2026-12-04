@@ -6,7 +6,9 @@ import {
   Eye,
   GraduationCap,
   Plus,
+  Power,
   Search,
+  Trash2,
   Upload,
   UserCheck,
 } from "lucide-react";
@@ -192,6 +194,30 @@ export default function StudentsPage() {
       });
       showToast("Student assigned to staff");
       setAssignModalStudent(null);
+      loadData();
+    } catch (err) {
+      showToast(getErrorMessage(err), "error");
+    }
+  };
+
+  const toggleStudentStatus = async (st) => {
+    const next = st.status === "ACTIVE" ? "INACTIVE" : "ACTIVE";
+    try {
+      await api.patch(`/students/${st.id}/status`, { status: next });
+      showToast(`${st.full_name} marked ${next}`);
+      loadData();
+    } catch (err) {
+      showToast(getErrorMessage(err), "error");
+    }
+  };
+
+  const handleDeleteStudent = async (st) => {
+    if (!window.confirm(`Permanently delete inactive student "${st.full_name}" (${st.student_code})?`)) {
+      return;
+    }
+    try {
+      await api.delete(`/students/${st.id}`);
+      showToast("Student deleted");
       loadData();
     } catch (err) {
       showToast(getErrorMessage(err), "error");
@@ -433,6 +459,22 @@ export default function StudentsPage() {
                             className="p-2 rounded-lg text-slate-600 hover:bg-accent-50 hover:text-accent-700"
                           >
                             <UserCheck className="w-4 h-4" />
+                          </button>
+                        )}
+                        <button
+                          onClick={() => toggleStudentStatus(st)}
+                          title={st.status === "ACTIVE" ? "Inactivate Student" : "Activate Student"}
+                          className="p-2 rounded-lg text-slate-600 hover:bg-amber-50 hover:text-amber-700"
+                        >
+                          <Power className="w-4 h-4" />
+                        </button>
+                        {st.status === "INACTIVE" && (
+                          <button
+                            onClick={() => handleDeleteStudent(st)}
+                            title="Delete Inactive Student"
+                            className="p-2 rounded-lg text-slate-600 hover:bg-rose-50 hover:text-rose-700"
+                          >
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         )}
                       </div>

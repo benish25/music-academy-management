@@ -375,13 +375,15 @@ export default function StaffManagementPage() {
                         >
                           <Power className="w-4 h-4" />
                         </button>
-                        <button
-                          onClick={() => handleDelete(sp)}
-                          title="Delete Staff"
-                          className="p-2 rounded-lg text-slate-600 hover:bg-rose-50 hover:text-rose-700"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        {sp.status === "INACTIVE" && (
+                          <button
+                            onClick={() => handleDelete(sp)}
+                            title="Delete Inactive Staff"
+                            className="p-2 rounded-lg text-slate-600 hover:bg-rose-50 hover:text-rose-700"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
