@@ -410,3 +410,26 @@ def test_full_academy_workflows(client):
         == 200
     )
     assert client.delete(f"/api/v1/staff/{mgr_profile_id}", headers=admin_hdrs).status_code == 200
+
+    # 18. Uploaded photos are persisted directly in PostgreSQL and served via API + legacy path
+    from io import BytesIO
+    from PIL import Image
+
+    img_buf = BytesIO()
+    Image.new("RGB", (64, 64), color=(15, 23, 42)).save(img_buf, format="JPEG")
+    img_buf.seek(0)
+    up_res = client.post(
+        "/api/v1/uploads/photo",
+        headers=admin_hdrs,
+        files={"file": ("avatar.jpg", img_buf.getvalue(), "image/jpeg")},
+    )
+    assert up_res.status_code == 200, up_res.text
+    up_data = up_res.json()
+    assert up_data["url"].startswith("/api/v1/uploads/")
+    fetched = client.get(up_data["url"])
+    assert fetched.status_code == 200
+    assert fetched.headers["content-type"] == "image/jpeg"
+    assert len(fetched.content) > 0
+    legacy_fetched = client.get(f"/uploads/{up_data['filename']}")
+    assert legacy_fetched.status_code == 200
+    assert legacy_fetched.content == fetched.content

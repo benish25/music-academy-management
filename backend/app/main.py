@@ -1,8 +1,9 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.database import get_db
 from app.routers import (
     attendance,
     auth,
@@ -34,7 +35,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount("/uploads", StaticFiles(directory=str(settings.upload_path)), name="uploads")
+@app.get("/uploads/{filename}", include_in_schema=False)
+def legacy_uploaded_file(filename: str, db: Session = Depends(get_db)):
+    return uploads.serve_uploaded_file_response(filename, db)
 
 API_PREFIX = "/api/v1"
 app.include_router(auth.router, prefix=API_PREFIX)

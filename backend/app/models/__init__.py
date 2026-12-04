@@ -7,6 +7,7 @@ from app.models.attendance import Attendance, AttendanceStatus
 from app.models.entry_exit import StudentEntryExit, EntryExitStatus
 from app.models.notification import Notification
 from app.models.audit_log import AuditLog
+from app.models.uploaded_file import UploadedFile
 
 __all__ = [
     "User",
@@ -27,4 +28,5 @@ __all__ = [
     "EntryExitStatus",
     "Notification",
     "AuditLog",
+    "UploadedFile",
 ]
