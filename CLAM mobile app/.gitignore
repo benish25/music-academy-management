@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+.env
+*.local
+android/.gradle/
+android/local.properties
+android/keystore.properties
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/
+*.keystore
+*.jks
+*.apk
+*.aab

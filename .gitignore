@@ -33,3 +33,16 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Mobile / Android
+*.keystore
+*.jks
+*.apk
+*.aab
+keystore.properties
+local.properties
+.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/

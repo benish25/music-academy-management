@@ -1,0 +1,25 @@
+{
+  "appId": "com.clam.musicacademy",
+  "appName": "Music Academy",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1800,
+      "launchAutoHide": true,
+      "backgroundColor": "#FFFFFF",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": true,
+      "spinnerColor": "#1E293B"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0B1120"
+    },
+    "LocalNotifications": {
+      "iconColor": "#7C3AED"
+    }
+  }
+}
