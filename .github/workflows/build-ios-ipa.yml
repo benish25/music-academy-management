@@ -1,0 +1,61 @@
+name: Build CLAM iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "CLAM mobile app/**"
+      - ".github/workflows/build-ios-ipa.yml"
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies and build web bundle
+        working-directory: CLAM mobile app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync Capacitor iOS project
+        working-directory: CLAM mobile app
+        run: |
+          npx cap sync ios
+
+      - name: Build unsigned iOS archive
+        working-directory: CLAM mobile app/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/CLAM.xcarchive" \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/CLAM.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -r "$GITHUB_WORKSPACE/CLAM-iOS-unsigned.ipa" Payload
+
+      - name: Upload CLAM iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLAM-iOS-unsigned-ipa
+          path: CLAM-iOS-unsigned.ipa
+          retention-days: 30

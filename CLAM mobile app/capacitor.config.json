@@ -1,6 +1,6 @@
 {
   "appId": "com.clam.musicacademy",
-  "appName": "Music Academy",
+  "appName": "CLAM",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
