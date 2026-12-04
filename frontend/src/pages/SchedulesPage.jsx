@@ -241,7 +241,7 @@ export default function SchedulesPage() {
       title="Class Time Slot Management"
       subtitle={
         isManager
-          ? "Manager view: coordinate instructor slots, Online/Offline sessions, and conflict checks"
+          ? "Admin Staff view: coordinate instructor slots, Online/Offline sessions, and conflict checks"
           : isAdmin
           ? "Allocate, reschedule, and prevent overlapping instructor or student slots"
           : "View your assigned students' class schedules (read-only)"

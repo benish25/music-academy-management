@@ -100,7 +100,7 @@ export default function LoginPage() {
         </div>
 
         <p className="relative z-10 text-xs text-slate-400">
-          Authorized access only. Staff accounts are provisioned exclusively by the Main Admin.
+          Authorized access only. Staff accounts are provisioned exclusively by the CEO.
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
             />
             <h2 className="text-2xl font-bold text-navy-900">Sign in to CLAM</h2>
             <p className="text-sm text-slate-500 mt-1">
-              Enter your Main Admin, Manager, or Staff credentials to continue.
+              Enter your CEO, Admin Staff, or Staff credentials to continue.
             </p>
           </div>
 
@@ -178,7 +178,7 @@ export default function LoginPage() {
 
           <div className="mt-6 pt-5 border-t border-slate-100 text-center">
             <p className="text-xs text-slate-400">
-              Public registration is disabled for security. Contact Main Admin for staff access.
+              Public registration is disabled for security. Contact CEO for staff access.
             </p>
           </div>
         </div>

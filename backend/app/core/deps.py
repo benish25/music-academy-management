@@ -54,7 +54,7 @@ def get_current_user(
         elif user.staff_profile and user.staff_profile.status != StaffStatus.ACTIVE.value:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="Manager account has been deactivated",
+                detail="Admin Staff account has been deactivated",
             )
     return user
 
@@ -63,7 +63,7 @@ def require_main_admin(current_user: User = Depends(get_current_user)) -> User:
     if current_user.role not in (UserRole.MAIN_ADMIN.value, UserRole.MANAGER.value):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Access denied: Main Admin or Manager privileges required",
+            detail="Access denied: CEO or Admin Staff privileges required",
         )
     return current_user
 

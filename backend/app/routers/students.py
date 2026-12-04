@@ -65,7 +65,7 @@ def _student_to_response(db: Session, s: Student) -> StudentResponse:
         .order_by(ClassSchedule.class_date.asc(), ClassSchedule.start_time.asc())
         .first()
     )
-    reg_name = "Main Admin"
+    reg_name = "CEO"
     if s.registered_by:
         reg_name = s.registered_by.staff_profile.full_name if s.registered_by.staff_profile else s.registered_by.username
 
@@ -271,7 +271,7 @@ def create_student(
         if current_user.role not in (UserRole.MAIN_ADMIN.value, UserRole.MANAGER.value):
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="Only Main Admin or Manager can assign a student to another staff member",
+                detail="Only CEO or Admin Staff can assign a student to another staff member",
             )
         target_staff = (
             db.query(StaffProfile)

@@ -20,12 +20,12 @@ export default function Sidebar({ open, onClose }) {
   const adminNav = [
     {
       to: isManager ? "/manager/dashboard" : "/admin/dashboard",
-      label: isManager ? "Manager Dashboard" : "Dashboard",
+      label: isManager ? "Admin Staff Dashboard" : "Dashboard",
       icon: LayoutDashboard,
     },
     {
       to: "/staff-management",
-      label: isManager ? "Staff Management" : "Staff & Managers",
+      label: isManager ? "Staff Management" : "Staff & Admin Staff",
       icon: Users,
     },
     { to: "/students", label: "Students", icon: GraduationCap },
@@ -90,9 +90,9 @@ export default function Sidebar({ open, onClose }) {
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-thin">
           <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
             {isManager
-              ? "Manager Workspace"
+              ? "Admin Staff Workspace"
               : isAdmin
-              ? "Academy Administration"
+              ? "CEO Administration"
               : "Instructor Workspace"}
           </div>
           {links.map((item) => {
@@ -126,9 +126,9 @@ export default function Sidebar({ open, onClose }) {
               <p className="text-sm font-semibold text-white truncate">{user?.full_name}</p>
               <p className="text-[11px] text-slate-400 truncate">
                 {user?.role === "MAIN_ADMIN"
-                  ? "Main Administrator"
+                  ? "CEO"
                   : isManager
-                  ? `Manager • ${user?.staff_code || "Full Access"}`
+                  ? `Admin Staff • ${user?.staff_code || "Full Access"}`
                   : `Staff • ${user?.staff_code || ""}`}
               </p>
             </div>

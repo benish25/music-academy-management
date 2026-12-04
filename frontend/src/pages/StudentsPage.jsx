@@ -252,7 +252,7 @@ export default function StudentsPage() {
       title="Student Management"
       subtitle={
         isManager
-          ? "Manager view: oversee all enrolled students, Online/Offline modes, and staff assignments"
+          ? "Admin Staff view: oversee all enrolled students, Online/Offline modes, and staff assignments"
           : isAdmin
           ? "Manage all enrolled students, Online/Offline modes, staff assignments, and profiles"
           : "View and register students assigned to your studio"

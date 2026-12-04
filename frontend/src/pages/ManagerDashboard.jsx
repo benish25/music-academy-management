@@ -37,17 +37,17 @@ export default function ManagerDashboard() {
     api
       .get("/dashboard/manager")
       .then((res) => setData(res.data))
-      .catch((err) => setError(getErrorMessage(err, "Failed to load manager dashboard")))
+      .catch((err) => setError(getErrorMessage(err, "Failed to load Admin Staff dashboard")))
       .finally(() => setLoading(false));
   }, []);
 
   return (
     <Layout
-      title="Manager Dashboard"
-      subtitle="Manager overview of academy operations, staff coordination, schedules, and student attendance"
+      title="Admin Staff Dashboard"
+      subtitle="Admin Staff overview of academy operations, staff coordination, schedules, and student attendance"
     >
       {loading ? (
-        <LoadingSpinner label="Loading manager workspace..." />
+        <LoadingSpinner label="Loading Admin Staff workspace..." />
       ) : error ? (
         <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
           {error}

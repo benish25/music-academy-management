@@ -15,7 +15,7 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 def _build_user_me(user: User) -> UserMeResponse:
     sp = user.staff_profile
-    default_name = "Main Administrator" if user.role == UserRole.MAIN_ADMIN.value else "Manager"
+    default_name = "CEO" if user.role == UserRole.MAIN_ADMIN.value else "Admin Staff"
     return UserMeResponse(
         id=user.id,
         username=user.username,
@@ -47,19 +47,19 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Your account is deactivated. Please contact the Main Admin.",
+            detail="Your account is deactivated. Please contact the CEO.",
         )
     if user.role == UserRole.STAFF.value:
         if not user.staff_profile or user.staff_profile.status != StaffStatus.ACTIVE.value:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="Your staff account is inactive. Please contact the Main Admin.",
+                detail="Your staff account is inactive. Please contact the CEO.",
             )
     elif user.role == UserRole.MANAGER.value:
         if user.staff_profile and user.staff_profile.status != StaffStatus.ACTIVE.value:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="Your manager account is inactive. Please contact the Main Admin.",
+                detail="Your Admin Staff account is inactive. Please contact the CEO.",
             )
 
     user.last_login_at = now_ist()

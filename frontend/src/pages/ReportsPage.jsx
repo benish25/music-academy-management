@@ -90,10 +90,10 @@ export default function ReportsPage() {
 
   return (
     <Layout
-      title={isManager ? "Manager Reports & Analytics" : "Reports & Analytics"}
+      title={isManager ? "Admin Staff Reports & Analytics" : "Reports & Analytics"}
       subtitle={
         isManager
-          ? "Manager view: generate academy attendance, entry/exit, and staff performance exports"
+          ? "Admin Staff view: generate academy attendance, entry/exit, and staff performance exports"
           : "Generate academy-wide reports with date-range filters and CSV, Excel, or PDF export"
       }
     >

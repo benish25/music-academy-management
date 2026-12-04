@@ -201,11 +201,11 @@ export default function StaffManagementPage() {
 
   return (
     <Layout
-      title={isManager ? "Staff Management" : "Staff & Manager Management"}
+      title={isManager ? "Staff Management" : "Staff & Admin Staff Management"}
       subtitle={
         isManager
-          ? "Manager view: view and manage academy instructors and staff accounts"
-          : "Create and manage Managers and Staff instructors with role-based access"
+          ? "Admin Staff view: view and manage academy instructors and staff accounts"
+          : "Create and manage Admin Staff and Staff instructors with role-based access"
       }
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -241,7 +241,7 @@ export default function StaffManagementPage() {
           onClick={openCreateModal}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white text-sm font-semibold shadow-sm transition"
         >
-          <Plus className="w-4 h-4" /> {isManager ? "Add Staff Member" : "Add Staff / Manager"}
+          <Plus className="w-4 h-4" /> {isManager ? "Add Staff Member" : "Add Staff / Admin Staff"}
         </button>
       </div>
 
@@ -250,11 +250,11 @@ export default function StaffManagementPage() {
       ) : staffList.length === 0 ? (
         <EmptyState
           icon={Users}
-          title={isManager ? "No staff members found" : "No staff or managers found"}
+          title={isManager ? "No staff members found" : "No staff or Admin Staff found"}
           description={
             isManager
               ? "Add your academy instructors so they can log in and manage assigned students."
-              : "Add your academy instructors or managers so they can log in and manage operations."
+              : "Add your academy instructors or Admin Staff so they can log in and manage operations."
           }
           action={
             <button
@@ -305,7 +305,11 @@ export default function StaffManagementPage() {
                                   : "bg-slate-200 text-slate-700"
                               }`}
                             >
-                              {sp.role || "STAFF"}
+                              {sp.role === "MANAGER"
+                                ? "ADMIN STAFF"
+                                : sp.role === "MAIN_ADMIN"
+                                ? "CEO"
+                                : sp.role || "STAFF"}
                             </span>
                           </div>
                           <p className="text-xs text-slate-500">
@@ -399,7 +403,7 @@ export default function StaffManagementPage() {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         title={editingStaff ? `Edit Staff: ${editingStaff.full_name}` : "Add New Staff Member"}
-        subtitle="Staff accounts have role-scoped permissions managed by Main Admin"
+        subtitle="Staff accounts have role-scoped permissions managed by CEO"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -440,7 +444,7 @@ export default function StaffManagementPage() {
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold"
                 >
                   <option value="STAFF">Staff / Instructor</option>
-                  <option value="MANAGER">Manager (Full Admin Access)</option>
+                  <option value="MANAGER">Admin Staff (Full Access)</option>
                 </select>
               </div>
             )}

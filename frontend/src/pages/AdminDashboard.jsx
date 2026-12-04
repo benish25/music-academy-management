@@ -45,10 +45,10 @@ export default function AdminDashboard() {
 
   return (
     <Layout
-      title={isManager ? "Manager Dashboard" : "Main Admin Dashboard"}
+      title={isManager ? "Admin Staff Dashboard" : "CEO Dashboard"}
       subtitle={
         isManager
-          ? "Manager overview of academy operations, staff coordination, schedules, and student attendance"
+          ? "Admin Staff overview of academy operations, staff coordination, schedules, and student attendance"
           : "Live overview of academy operations, attendance, and student campus presence"
       }
     >
@@ -72,7 +72,7 @@ export default function AdminDashboard() {
             <StatCard
               title="Total Active Staff"
               value={data.total_active_staff}
-              subtitle="Instructors & sub-admins"
+              subtitle="Instructors & Admin Staff"
               icon={Users}
               accent="navy"
             />

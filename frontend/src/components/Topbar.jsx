@@ -7,9 +7,9 @@ export default function Topbar({ title, subtitle, onMenuClick }) {
   const { user } = useAuth();
   const roleLabel =
     user?.role === "MAIN_ADMIN"
-      ? "MAIN ADMIN"
+      ? "CEO"
       : user?.role === "MANAGER"
-      ? "MANAGER"
+      ? "ADMIN STAFF"
       : "STAFF";
   const todayFormatted = new Date().toLocaleDateString("en-IN", {
     timeZone: "Asia/Kolkata",

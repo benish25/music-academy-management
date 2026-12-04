@@ -75,7 +75,7 @@ def _ensure_can_manage_target(actor: User, target_sp: StaffProfile) -> None:
     if actor.role == UserRole.MANAGER.value and target_sp.user.role != UserRole.STAFF.value:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Managers can only view and manage Staff accounts",
+            detail="Admin Staff can only view and manage Staff accounts",
         )
 
 
@@ -144,7 +144,7 @@ def create_staff(
     if admin_user.role == UserRole.MANAGER.value and payload.role != UserRole.STAFF.value:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only Main Admin can create Manager accounts",
+            detail="Only CEO can create Admin Staff accounts",
         )
     if db.query(User).filter(func.lower(User.username) == payload.username.lower()).first():
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Username is already taken")
@@ -255,7 +255,7 @@ def update_staff(
     if admin_user.role == UserRole.MANAGER.value and payload.role is not None and payload.role != UserRole.STAFF.value:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only Main Admin can promote or change Manager roles",
+            detail="Only CEO can promote or change Admin Staff roles",
         )
 
     if payload.email and payload.email.lower() != sp.user.email.lower():

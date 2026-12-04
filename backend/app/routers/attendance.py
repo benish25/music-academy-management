@@ -37,9 +37,9 @@ def _user_display_name(u: Optional[User]) -> Optional[str]:
     if u.staff_profile:
         return u.staff_profile.full_name
     if u.role == UserRole.MAIN_ADMIN.value:
-        return "Main Admin"
+        return "CEO"
     if u.role == UserRole.MANAGER.value:
-        return "Manager"
+        return "Admin Staff"
     return u.username
 
 
